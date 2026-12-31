@@ -1,378 +1,465 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Square and Cube Roots Hub | Mr. Ayman Saber</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- MathJax Configuration & Script -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']]
-            },
-            svg: {
-                fontCache: 'global'
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
-        body { font-family: 'Poppins', sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Square &amp; Cube Roots Interactive Hub | Mr. Ayman Saber</title>
+<style>
+:root{--bg1:#1e1b4b;--bg2:#0f172a;--bg3:#3b0764;--card:rgba(255,255,255,.09);--panel:rgba(255,255,255,.06);--bdr:rgba(255,255,255,.16);--y:#facc15;--yl:#fde047;--ind:#a5b4fc;--em:#34d399;--ro:#fb7185;--bl:#93c5fd;--t:#f8fafc;--m:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2) 52%,var(--bg3));min-height:100vh;color:var(--t);padding:16px 12px 28px;display:flex;flex-direction:column;align-items:center;line-height:1.5}
+.wrap{width:100%;max-width:880px;background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+@media(min-width:640px){.wrap{padding:30px 32px}}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:14px;margin-bottom:22px}
+.topbar h2{font-size:.82rem;color:var(--y);font-weight:600;letter-spacing:.03em}
+.grade-badge{font-size:.73rem;font-weight:600;background:rgba(99,102,241,.28);color:#c7d2fe;border:1px solid rgba(129,140,248,.4);padding:4px 12px;border-radius:999px}
+.head-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+h1{font-size:1.65rem;color:var(--y);font-weight:700;line-height:1.2}
+.subtitle{color:var(--m);font-size:.88rem;margin-bottom:20px}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;border-radius:12px;transition:transform .12s,background .15s,opacity .15s}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{cursor:default}
+.audio-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(79,70,229,.55);color:#e0e7ff;border:1px solid rgba(129,140,248,.45);padding:9px 15px;font-size:.83rem;font-weight:600}
+.audio-btn:hover{background:#4f46e5}
+.audio-btn.playing{background:rgba(225,29,72,.65);border-color:rgba(251,113,133,.6)}
+.rules{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+.rule{background:var(--panel);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:15px 16px}
+.rule h3{font-size:.98rem;color:var(--yl);margin-bottom:5px}
+.rule p{font-size:.88rem;color:#e2e8f0}
+.rule .ex{font-size:.83rem;color:var(--m);margin-top:5px}
+.tricks{background:rgba(30,27,75,.72);border:1px solid rgba(250,204,21,.35);border-radius:14px;padding:16px}
+.tricks h3{font-size:1rem;color:var(--y);margin-bottom:12px}
+.trick-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 13px;font-size:.86rem;color:#e2e8f0;margin-bottom:9px}
+.trick-item:last-child{margin-bottom:0}
+.trick-lbl{color:var(--yl);font-weight:700}
+.cta-center{text-align:center}
+.btn-primary{background:var(--y);color:#1e1b4b;padding:13px 34px;font-size:1rem;box-shadow:0 8px 24px rgba(250,204,21,.22)}
+.btn-primary:hover{background:#eab308}
+.btn-indigo{background:#4f46e5;color:#fff;padding:12px 26px;font-size:.94rem}
+.btn-indigo:hover{background:#6366f1}
+.btn-emerald{background:#10b981;color:#fff;padding:11px 24px;font-size:.92rem}
+.btn-emerald:hover{background:#059669}
+.btn-ghost{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);padding:10px 20px;font-size:.88rem}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.hidden{display:none!important}
+.quiz-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px;margin-bottom:20px;font-size:.86rem;color:var(--m)}
+.badge-att{background:rgba(59,130,246,.22);color:var(--bl);border:1px solid rgba(96,165,250,.35);padding:4px 12px;border-radius:8px;font-size:.78rem;font-weight:600}
+.score-lbl{color:var(--y);font-weight:700}
+.q-box{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 18px;min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.18rem;font-weight:600;margin-bottom:18px;flex-wrap:wrap;gap:4px}
+.opts{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+@media(min-width:600px){.opts{grid-template-columns:1fr 1fr}}
+.opt-btn{background:var(--panel);border:1.5px solid rgba(255,255,255,.14);color:#f8fafc;border-radius:12px;padding:15px 14px;font-size:1.08rem;font-weight:600;min-height:58px;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:background .15s,border-color .15s;font-family:inherit}
+.opt-btn:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:rgba(250,204,21,.55)}
+.opt-btn.correct{background:rgba(5,150,105,.72);border-color:#34d399;color:#ecfdf5}
+.opt-btn.wrong{background:rgba(225,29,72,.72);border-color:#fb7185;color:#fff1f2}
+.fb{padding:13px 16px;border-radius:12px;text-align:center;font-size:.9rem;font-weight:500;margin-bottom:14px;line-height:1.55}
+.fb.ok{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+.fb.no{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(251,113,133,.4)}
+.fb .why{display:block;color:#e2e8f0;font-size:.83rem;margin-top:4px;font-weight:400}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.res-box{text-align:center;padding:20px 8px}
+.res-box h2{font-size:1.8rem;color:var(--y);margin-bottom:10px}
+.res-score{font-size:1.45rem;font-weight:700;margin-bottom:10px}
+.res-msg{color:var(--m);font-size:.94rem;max-width:560px;margin:0 auto 24px;line-height:1.6}
+.res-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{margin-top:16px;font-size:.74rem;color:#94a3b8;text-align:center}
+/* Pure CSS Math Notation (Zero External Libraries) */
+.m{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.06em;letter-spacing:.01em;white-space:nowrap}
+.rad{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.1;margin:0 1px}
+.rad-idx{font-size:.62em;line-height:1;margin-right:-3px;margin-top:1px;font-weight:700;color:var(--yl)}
+.rad-s{font-size:1.12em;line-height:1.02;padding-right:1px;transform:translateY(.03em)}
+.rad-b{border-top:1.5px solid currentColor;padding:1px 3px 0 2px;line-height:1.12}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.88em;line-height:1.05;margin:0 2px}
+.frac .den{border-top:1.4px solid currentColor;padding-top:1px;width:100%;text-align:center}
+.frac .num{padding-bottom:1px}
+</style>
 </head>
-<body class="bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 min-h-screen text-white p-4 md:p-8 flex flex-col items-center">
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h2>Interactive Math Learning Environment | Created by Mr. Ayman Saber</h2>
+    <span class="grade-badge">Grade 8 (2nd Intermediate) - Term 1</span>
+  </div>
 
-    <!-- Main Container -->
-    <div class="w-full max-w-4xl bg-white/15 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 border border-white/20">
-        
-        <!-- Top Branding Header -->
-        <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
-            <h2 class="text-xs md:text-sm text-yellow-400 font-semibold tracking-wider">Interactive Math Learning Environment | Created by Mr. Ayman Saber</h2>
-            <span class="text-xs bg-indigo-500/30 text-indigo-300 px-3 py-1 rounded-full border border-indigo-500/30">Prep 2 - Term 1</span>
+  <!-- SECTION 1: CORE CONCEPTS & RULES -->
+  <section id="learning-screen">
+    <div class="head-row">
+      <h1>Core Concepts &amp; Rules</h1>
+      <button onclick="toggleAudioGuide()" id="audio-btn" class="btn audio-btn" type="button">
+        <span id="audio-icon">&#128266;</span>
+        <span id="audio-text">Listen to Audio Guide</span>
+      </button>
+    </div>
+    <p class="subtitle">Master the fundamentals and special technical tricks before taking the challenge!</p>
+
+    <div class="rules">
+      <div class="rule">
+        <h3>1. Square Roots (<span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b"><i>a</i></span></span></span>):</h3>
+        <p>Every positive real number has two square roots: a positive principal root and a negative root.</p>
+        <p class="ex">For example, <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">25</span></span> = 5</span> and <span class="m">&minus;<span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">25</span></span> = &minus;5</span>.</p>
+      </div>
+
+      <div class="rule">
+        <h3>2. Cube Roots (<span class="m"><span class="rad"><sup class="rad-idx">3</sup><span class="rad-s">&radic;</span><span class="rad-b"><i>a</i></span></span></span>):</h3>
+        <p>Every real number has exactly one real cube root, and it preserves the original sign.</p>
+        <p class="ex">For example, <span class="m"><span class="rad"><sup class="rad-idx">3</sup><span class="rad-s">&radic;</span><span class="rad-b">&minus;125</span></span> = &minus;5</span> because <span class="m">(&minus;5)<sup>3</sup> = &minus;125</span>.</p>
+      </div>
+
+      <div class="tricks">
+        <h3>3. Special Tricks &amp; Traps (Highlights):</h3>
+        <div class="trick-item">
+          <span class="trick-lbl">Trick 1 (Equations Trap):</span> If <span class="m"><i>x</i><sup>2</sup> = 16</span>, never write <span class="m"><i>x</i> = 4</span> only! Always write <span class="m"><i>x</i> = &plusmn;4</span> when taking the square root in equations.
         </div>
-
-        <!-- SECTION 1: CORE CONCEPTS & RULES -->
-        <div id="learning-screen">
-            <div class="flex justify-between items-center mb-4">
-                <h1 class="text-2xl md:text-3xl font-bold text-yellow-400">Core Concepts & Rules</h1>
-                <button onclick="toggleAudioGuide()" id="audio-btn" class="flex items-center gap-2 bg-indigo-600/50 hover:bg-indigo-600 text-indigo-200 px-4 py-2 rounded-xl text-sm border border-indigo-400/30 transition cursor-pointer">
-                    🔊 <span id="audio-text">Listen to Audio Guide</span>
-                </button>
-            </div>
-
-            <p class="text-gray-300 text-sm mb-6">Master the fundamentals and special technical tricks before taking the challenge!</p>
-
-            <div class="space-y-4 mb-8">
-                <!-- Rule 1 -->
-                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <h3 class="font-bold text-yellow-300 mb-1">1. Square Roots ($\sqrt{a}$):</h3>
-                    <p class="text-gray-200 text-sm">Every positive real number has two square roots: a positive principal root and a negative root.</p>
-                    <p class="text-gray-300 text-xs mt-1">For example, $\sqrt{25} = 5$ and $-\sqrt{25} = -5$.</p>
-                </div>
-
-                <!-- Rule 2 -->
-                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <h3 class="font-bold text-yellow-300 mb-1">2. Cube Roots ($\sqrt[3]{a}$):</h3>
-                    <p class="text-gray-200 text-sm">Every real number has exactly one real cube root, and it preserves the original sign.</p>
-                    <p class="text-gray-300 text-xs mt-1">For example, $\sqrt[3]{-125} = -5$ because $(-5)^3 = -125$.</p>
-                </div>
-
-                <!-- Rule 3: Special Tricks -->
-                <div class="bg-indigo-950/60 p-5 rounded-xl border border-yellow-500/30">
-                    <h3 class="font-bold text-yellow-400 mb-3 text-base">3. Special Tricks & Traps (Highlights):</h3>
-                    <div class="space-y-3 text-sm text-gray-200">
-                        <div class="bg-white/5 p-3 rounded-lg">
-                            <span class="text-yellow-300 font-semibold">Trick 1 (Equations Trap):</span> If $x^2 = 16$, never say $x = 4$ only! Always write $x = \pm 4$ when taking the square root in equations.
-                        </div>
-                        <div class="bg-white/5 p-3 rounded-lg">
-                            <span class="text-yellow-300 font-semibold">Trick 2 (Distributivity Trap):</span> $\sqrt{9 + 16} = \sqrt{25} = 5$, which does NOT equal $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$.
-                        </div>
-                        <div class="bg-white/5 p-3 rounded-lg">
-                            <span class="text-yellow-300 font-semibold">Trick 3 (Negative Under Square Root):</span> $\sqrt{-16}$ has no meaning in $\mathbb{R}$ (Undefined / $\phi$).
-                        </div>
-                        <div class="bg-white/5 p-3 rounded-lg">
-                            <span class="text-yellow-300 font-semibold">Trick 4 (Square Root of Square Variable):</span> $\sqrt{x^2} = \vert{}x\vert{}$, and if $\sqrt{x^2} = -x$ then $x \le 0$.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center">
-                <button onclick="startStandardQuiz()" class="bg-yellow-400 hover:bg-yellow-500 text-indigo-950 font-bold px-10 py-3.5 rounded-xl shadow-lg transition transform hover:scale-105 cursor-pointer text-base">
-                    Start Standard Challenge 🚀
-                </button>
-            </div>
+        <div class="trick-item">
+          <span class="trick-lbl">Trick 2 (Distributivity Trap):</span> <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">9 + 16</span></span> = <span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">25</span></span> = 5</span>, which does NOT equal <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">9</span></span> + <span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">16</span></span> = 3 + 4 = 7</span>.
         </div>
-
-        <!-- SECTION 2: QUIZ SCREEN -->
-        <div id="quiz-screen" class="hidden">
-            <div class="flex justify-between items-center mb-6 text-sm font-medium text-gray-300 border-b border-white/10 pb-3">
-                <span id="question-counter">Question 1 of 6</span>
-                <span id="attempts-badge" class="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-lg border border-blue-500/30 text-xs">Attempt 1 of 3</span>
-                <span id="score-tracker" class="text-yellow-400 font-bold">Score: 0</span>
-            </div>
-
-            <div class="mb-6">
-                <div id="question-text" class="text-lg md:text-xl font-semibold mb-6 min-h-[90px] flex items-center justify-center text-center bg-white/5 p-4 rounded-xl border border-white/10"></div>
-                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            </div>
-
-            <div id="feedback-container" class="hidden mt-4 p-4 rounded-xl text-center font-medium mb-4"></div>
-            
-            <div class="flex justify-end">
-                <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
-                    Next Question ➡️
-                </button>
-            </div>
+        <div class="trick-item">
+          <span class="trick-lbl">Trick 3 (Negative Under Square Root):</span> <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">&minus;16</span></span></span> has no meaning in <span class="m">&Ropf;</span> (Undefined / <span class="m">&empty;</span>).
         </div>
-
-        <!-- SECTION 3: RESULT SCREEN -->
-        <div id="result-screen" class="hidden text-center py-8">
-            <h2 id="result-title" class="text-3xl font-bold text-yellow-400 mb-4">Challenge Completed! 🎉</h2>
-            <p id="final-score" class="text-2xl mb-4 font-semibold"></p>
-            <p id="performance-msg" class="text-gray-300 mb-8 text-base max-w-xl mx-auto leading-relaxed"></p>
-            
-            <div id="action-buttons-container" class="flex justify-center gap-4 flex-wrap">
-                <!-- Dynamic Buttons -->
-            </div>
+        <div class="trick-item">
+          <span class="trick-lbl">Trick 4 (Square Root of Square Variable):</span> <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b"><i>x</i><sup>2</sup></span></span> = |<i>x</i>|</span>, and if <span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b"><i>x</i><sup>2</sup></span></span> = &minus;<i>x</i></span> then <span class="m"><i>x</i> &le; 0</span>.
         </div>
-
+      </div>
     </div>
 
-    <script>
-        // Expanded Standard Question Bank (12 Questions to ensure zero repetition during retries)
-        const standardQuestionBankFull = [
-            { q: "What is the positive square root of $36$?", options: ["$6$", "$-6$", "$\\pm 6$", "$18$"], correct: 0 },
-            { q: "Find the value of $-\\sqrt{81}$", options: ["$9$", "$-9$", "$\\pm 9$", "$81$"], correct: 1 },
-            { q: "What is $\\pm \\sqrt{\\frac{4}{25}}$?", options: ["$\\frac{2}{5}$", "$-\\frac{2}{5}$", "$\\pm \\frac{2}{5}$", "$\\frac{4}{5}$"], correct: 2 },
-            { q: "The cube root of $-125$ is:", options: ["$5$", "$25$", "$-5$", "$-25$"], correct: 2 },
-            { q: "If $x^2 = 16$, then $x =$ (Trick 1)", options: ["$4$", "$-4$", "$\\pm 4$", "$8$"], correct: 2 },
-            { q: "What is the value of $\\sqrt{9 + 16}$? (Trick 2)", options: ["$7$", "$5$", "$4 + 3$", "$25$"], correct: 1 },
-            { q: "What is the value of $\\sqrt{0.64}$?", options: ["$0.8$", "$-0.8$", "$\\pm 0.8$", "$0.08$"], correct: 0 },
-            { q: "The cube root of $0.008$ is:", options: ["$0.2$", "$0.02$", "$-0.2$", "$2$"], correct: 0 },
-            { q: "What is $\\sqrt{10^2 - 6^2}$?", options: ["$4$", "$8$", "$10$", "$16$"], correct: 1 },
-            { q: "If $\\sqrt[3]{x} = 4$, then $x =$?", options: ["$12$", "$64$", "16", "$8$"], correct: 1 },
-            { q: "The expression $\\sqrt{(-5)^2}$ equals:", options: ["$-5$", "$5$", "$\\pm 5$", "undefined"], correct: 1 },
-            { q: "The side length of a square whose area is $121\\text{ cm}^2$ is:", options: ["$11\\text{ cm}$", "$-11\\text{ cm}$", "$12\\text{ cm}$", "$22\\text{ cm}$"], correct: 0 }
-        ];
+    <div class="cta-center">
+      <button onclick="startStandardQuiz()" class="btn btn-primary" type="button">Start Standard Challenge</button>
+    </div>
+  </section>
 
-        // Expanded Elite Challenge Bank (12 Advanced Questions)
-        const eliteQuestionBankFull = [
-            { q: "If $\\sqrt{x^2} = -x$, what is the condition of $x$ in $\\mathbb{R}$?", options: ["$x > 0$", "$x \\ge 0$", "$x \\le 0$", "$x \\neq 0$"], correct: 2 },
-            { q: "The solution set of $(x - 2)^2 = 9$ in $\\mathbb{R}$ is:", options: ["$\\{5\\}$", "$\\{-1\\}$", "$\\{5, -1\\}$", "$\\{3, -3\\}$"], correct: 2 },
-            { q: "If $\\sqrt{x} + \\sqrt{x} = 10$, then $x =$?", options: ["$25$", "$50$", "$100$", "$5$"], correct: 0 },
-            { q: "What is the exact value of $\\sqrt[3]{3^3 + 4^3 + 5^3}$?", options: ["$6$", "$12$", "$\\sqrt[3]{216}$", "Both $6$ and $\\sqrt[3]{216}$ are correct"], correct: 3 },
-            { q: "If $x$ is a negative integer, which of the following is always a positive real number?", options: ["$x^3$", "$\\sqrt[3]{x}$", "$x^2 - \\sqrt{x^2}$", "$x^2$"], correct: 3 },
-            { q: "If $\\sqrt{x^3} = 8$, what is the value of $x$?", options: ["$2$", "$4$", "$8$", "$16$"], correct: 1 },
-            { q: "If $\\sqrt{x} + 3 = 7$, what is the value of $\\sqrt{x+9}$?", options: ["$4$", "$5$", "$7$", "$16$"], correct: 1 },
-            { q: "What is the value of $\\sqrt{3} \\times \\sqrt{27}$?", options: ["$3$", "$9$", "$81$", "$\\sqrt{30}$"], correct: 1 },
-            { q: "If $x^3 = -27$ and $y^2 = 16$, find the value of $x + y$ (given $y > 0$)?", options: ["$-7$", "$1$", "$-1$", "$7$"], correct: 1 },
-            { q: "The number of integer solutions for $\\sqrt{10} < x < \\sqrt{50}$ is:", options: ["$3$", "$4$", "$5$", "$6$"], correct: 1 },
-            { q: "If $\\sqrt[3]{x} = -2$, then $x^2 =$?", options: ["$-8$", "$16$", "$64$", "$4$"], correct: 2 },
-            { q: "Simplify: $\\sqrt{50} + \\sqrt{18}$ (Hint: $\\sqrt{50}=5\\sqrt{2}, \\sqrt{18}=3\\sqrt{2}$)", options: ["$8\\sqrt{2}$", "$2\\sqrt{2}$", "$8\\sqrt{4}$", "$4\\sqrt{5}$"], correct: 0 }
-        ];
+  <!-- SECTION 2: QUIZ SCREEN -->
+  <section id="quiz-screen" class="hidden">
+    <div class="quiz-bar">
+      <span id="question-counter">Question 1 of 6</span>
+      <span id="attempts-badge" class="badge-att">Attempt 1 of 3</span>
+      <span id="score-tracker" class="score-lbl">Score: 0</span>
+    </div>
 
-        // Expanded Remedial Test Bank (6 Questions)
-        const remedialBankFull = [
-            { q: "What is the square root of $49$?", options: ["$7$", "$-7$", "$\\pm 7$", "$14$"], correct: 0 },
-            { q: "The cube root of $27$ is:", options: ["$9$", "$3$", "$-3$", "$6$"], correct: 1 },
-            { q: "If $x^2 = 25$, then $x =$?", options: ["$5$", "$-5$", "$\\pm 5$", "$10$"], correct: 2 },
-            { q: "What is $\\sqrt{100}$?", options: ["$10$", "$-10$", "$\\pm 10$", "$50$"], correct: 0 },
-            { q: "The cube root of $-8$ is:", options: ["$2$", "$-2$", "$4$", "$-4$"], correct: 1 },
-            { q: "If $\\sqrt{x} = 5$, then $x =$?", options: ["$5$", "$10$", "$25$", "$50$"], correct: 2 }
-        ];
+    <div id="question-text" class="q-box"></div>
+    <div id="options-container" class="opts"></div>
+    <div id="feedback-container" class="fb hidden"></div>
 
-        let activeQuestionBank = [];
-        let sessionSelectedQuestions = [];
-        let usedIndicesInSession = [];
-        let score = 0;
-        let currentQuestionCount = 0;
-        let totalQuestionsPerGame = 6;
-        let currentAttempt = 1;
-        const maxAttempts = 3;
-        let currentMode = 'standard';
-        let currentQuestion = null;
-        let eliteAttemptCount = 0; // Tracks elite attempts (max 2)
-        let isAudioPlaying = false;
-        let speechSynth = window.speechSynthesis;
+    <div class="quiz-foot">
+      <button onclick="resetToHome()" class="btn btn-ghost" type="button">&larr; Back to Rules</button>
+      <button id="next-btn" onclick="nextQuestion()" class="btn btn-emerald hidden" type="button">Next Question &rarr;</button>
+    </div>
+  </section>
 
-        function toggleAudioGuide() {
-            const audioBtnText = document.getElementById('audio-text');
-            if (!isAudioPlaying) {
-                if (speechSynth.speaking) { speechSynth.cancel(); }
-                const textToSpeak = "Core Concepts and Rules. Square Roots and Cube Roots principles. Special technical tricks and highlights. Trick 1: Equations trap. If x squared equals 16, x equals plus or minus 4. Trick 2: Distributivity trap. Square root of 9 plus 16 does not equal square root of 9 plus square root of 16. Trick 3: Negative under square root has no meaning in real numbers. Trick 4: Square root of x squared equals absolute x.";
-                const utterThis = new SpeechSynthesisUtterance(textToSpeak);
-                utterThis.rate = 0.9;
-                utterThis.onend = () => {
-                    isAudioPlaying = false;
-                    audioBtnText.innerText = "Listen to Audio Guide";
-                };
-                speechSynth.speak(utterThis);
-                isAudioPlaying = true;
-                audioBtnText.innerText = "Stop Audio ⏹️";
-            } else {
-                speechSynth.cancel();
-                isAudioPlaying = false;
-                audioBtnText.innerText = "Listen to Audio Guide";
-            }
-        }
+  <!-- SECTION 3: RESULT SCREEN -->
+  <section id="result-screen" class="hidden res-box">
+    <h2 id="result-title">Challenge Completed!</h2>
+    <p id="final-score" class="res-score"></p>
+    <p id="performance-msg" class="res-msg"></p>
+    <div id="action-buttons-container" class="res-btns"></div>
+  </section>
+</div>
 
-        function startStandardQuiz() {
-            if (speechSynth.speaking) { speechSynth.cancel(); isAudioPlaying = false; }
-            currentMode = 'standard';
-            activeQuestionBank = standardQuestionBankFull;
-            totalQuestionsPerGame = 6;
-            currentAttempt = 1;
-            initQuizSession();
-        }
+<footer>Math: More Than Numbers | &#1575;&#1604;&#1585;&#1610;&#1575;&#1590;&#1610;&#1575;&#1578; &#1605;&#1578;&#1593;&#1577; &#1608;&#1605;&#1593;&#1606;&#1609; &copy; 2026 &mdash; Mr. Ayman Saber</footer>
 
-        function startEliteChallenge() {
-            if (speechSynth.speaking) { speechSynth.cancel(); isAudioPlaying = false; }
-            eliteAttemptCount++;
-            currentMode = 'elite';
-            activeQuestionBank = eliteQuestionBankFull;
-            totalQuestionsPerGame = 6;
-            initQuizSession();
-        }
+<script>
+// HTML math helpers for crisp offline rendering
+const rt = e => '<span class="m"><span class="rad"><span class="rad-s">&radic;</span><span class="rad-b">' + e + '</span></span></span>';
+const cr = e => '<span class="m"><span class="rad"><sup class="rad-idx">3</sup><span class="rad-s">&radic;</span><span class="rad-b">' + e + '</span></span></span>';
+const fr = (n, d) => '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+const m  = s => '<span class="m">' + s + '</span>';
 
-        function startRemedialTest() {
-            if (speechSynth.speaking) { speechSynth.cancel(); isAudioPlaying = false; }
-            currentMode = 'remedial';
-            activeQuestionBank = remedialBankFull;
-            totalQuestionsPerGame = 3;
-            currentAttempt = 1;
-            initQuizSession();
-        }
+// Standard Question Bank (12 Questions)
+const standardBank = [
+  { q: 'What is the positive square root of ' + m('36') + '?', o: [m('6'), m('&minus;6'), m('&plusmn;6'), m('18')], c: 0, h: 'Principal square root is positive: 6&sup2; = 36.' },
+  { q: 'Find the value of ' + m('&minus;') + rt('81'), o: [m('9'), m('&minus;9'), m('&plusmn;9'), m('81')], c: 1, h: 'The negative sign is outside the root: &minus;(9) = &minus;9.' },
+  { q: 'What is ' + m('&plusmn;') + rt(fr('4', '25')) + '?', o: [m(fr('2', '5')), m('&minus;' + fr('2', '5')), m('&plusmn;' + fr('2', '5')), m(fr('4', '5'))], c: 2, h: 'Keep &plusmn; and take the square root of numerator and denominator.' },
+  { q: 'The cube root of ' + m('&minus;125') + ' is:', o: [m('5'), m('25'), m('&minus;5'), m('&minus;25')], c: 2, h: '(&minus;5)&sup3; = &minus;125; cube roots preserve the sign.' },
+  { q: 'If ' + m('<i>x</i><sup>2</sup> = 16') + ', then ' + m('<i>x</i> =') + ' (Trick 1)', o: [m('4'), m('&minus;4'), m('&plusmn;4'), m('8')], c: 2, h: 'Equations of the form x&sup2; = a (a &gt; 0) have two solutions: &plusmn;&radic;a.' },
+  { q: 'What is the value of ' + rt('9 + 16') + '? (Trick 2)', o: [m('7'), m('5'), m('4 + 3'), m('25')], c: 1, h: 'Add inside the radical first: &radic;25 = 5, not 3 + 4.' },
+  { q: 'What is the value of ' + rt('0.64') + '?', o: [m('0.8'), m('&minus;0.8'), m('&plusmn;0.8'), m('0.08')], c: 0, h: '0.8 &times; 0.8 = 0.64 (principal root is positive).' },
+  { q: 'The cube root of ' + m('0.008') + ' is:', o: [m('0.2'), m('0.02'), m('&minus;0.2'), m('2')], c: 0, h: '0.2&sup3; = 0.008 (three decimal places).' },
+  { q: 'What is ' + rt('10<sup>2</sup> &minus; 6<sup>2</sup>') + '?', o: [m('4'), m('8'), m('10'), m('16')], c: 1, h: 'Compute inside first: &radic;(100 &minus; 36) = &radic;64 = 8.' },
+  { q: 'If ' + cr('<i>x</i>') + ' ' + m('= 4') + ', then ' + m('<i>x</i> =') + '?', o: [m('12'), m('64'), m('16'), m('8')], c: 1, h: 'Cube both sides: x = 4&sup3; = 64.' },
+  { q: 'The expression ' + rt('(&minus;5)<sup>2</sup>') + ' equals:', o: [m('&minus;5'), m('5'), m('&plusmn;5'), 'undefined'], c: 1, h: '(&minus;5)&sup2; = 25, and the principal root &radic;25 = 5 (or |&minus;5| = 5).' },
+  { q: 'The side length of a square whose area is ' + m('121 cm<sup>2</sup>') + ' is:', o: [m('11 cm'), m('&minus;11 cm'), m('12 cm'), m('22 cm')], c: 0, h: 'Side length must be positive: &radic;121 = 11 cm.' }
+];
 
-        function prepareSessionQuestions() {
-            let pool = [...activeQuestionBank];
-            pool.sort(() => Math.random() - 0.5);
-            sessionSelectedQuestions = pool.slice(0, totalQuestionsPerGame);
-            usedIndicesInSession = [];
-        }
+// Elite Challenge Bank (12 Advanced Questions)
+const eliteBank = [
+  { q: 'If ' + rt('<i>x</i><sup>2</sup>') + ' ' + m('= &minus;<i>x</i>') + ', what is the condition on ' + m('<i>x</i>') + ' in ' + m('&Ropf;') + '?', o: [m('<i>x</i> &gt; 0'), m('<i>x</i> &ge; 0'), m('<i>x</i> &le; 0'), m('<i>x</i> &ne; 0')], c: 2, h: '|x| = &minus;x holds whenever x is negative or zero (x &le; 0).' },
+  { q: 'The solution set of ' + m('(<i>x</i> &minus; 2)<sup>2</sup> = 9') + ' in ' + m('&Ropf;') + ' is:', o: [m('{5}'), m('{&minus;1}'), m('{5, &minus;1}'), m('{3, &minus;3}')], c: 2, h: 'x &minus; 2 = &plusmn;3 gives x = 5 and x = &minus;1.' },
+  { q: 'If ' + rt('<i>x</i>') + ' + ' + rt('<i>x</i>') + ' ' + m('= 10') + ', then ' + m('<i>x</i> =') + '?', o: [m('25'), m('50'), m('100'), m('5')], c: 0, h: '2&radic;x = 10 &rArr; &radic;x = 5 &rArr; x = 25.' },
+  { q: 'What is the exact value of ' + cr('3<sup>3</sup> + 4<sup>3</sup> + 5<sup>3</sup>') + '?', o: [m('6'), m('12'), cr('216'), 'Both ' + m('6') + ' and ' + cr('216') + ' are correct'], c: 3, h: '27 + 64 + 125 = 216, and the cube root of 216 is 6.' },
+  { q: 'If ' + m('<i>x</i>') + ' is a negative integer, which is always positive?', o: [m('<i>x</i><sup>3</sup>'), cr('<i>x</i>'), m('<i>x</i><sup>2</sup> &minus; ') + rt('<i>x</i><sup>2</sup>'), m('<i>x</i><sup>2</sup>')], c: 3, h: 'Squaring any nonzero real gives a positive result (for x = &minus;1, x&sup2; &minus; |x| = 0).' },
+  { q: 'If ' + rt('<i>x</i><sup>3</sup>') + ' ' + m('= 8') + ', what is the value of ' + m('<i>x</i>') + '?', o: [m('2'), m('4'), m('8'), m('16')], c: 1, h: 'Square both sides: x&sup3; = 64 &rArr; x = 4.' },
+  { q: 'If ' + rt('<i>x</i>') + ' ' + m('+ 3 = 7') + ', what is ' + rt('<i>x</i> + 9') + '?', o: [m('4'), m('5'), m('7'), m('16')], c: 1, h: '&radic;x = 4 &rArr; x = 16 &rArr; &radic;(16 + 9) = &radic;25 = 5.' },
+  { q: 'What is the value of ' + rt('3') + ' &times; ' + rt('27') + '?', o: [m('3'), m('9'), m('81'), rt('30')], c: 1, h: '&radic;(3 &times; 27) = &radic;81 = 9.' },
+  { q: 'If ' + m('<i>x</i><sup>3</sup> = &minus;27') + ' and ' + m('<i>y</i><sup>2</sup> = 16') + ' (' + m('<i>y</i> &gt; 0') + '), find ' + m('<i>x</i> + <i>y</i>') + ':', o: [m('&minus;7'), m('1'), m('&minus;1'), m('7')], c: 1, h: 'x = &minus;3 and y = 4, so x + y = &minus;3 + 4 = 1.' },
+  { q: 'The number of integer solutions for ' + rt('10') + ' ' + m('&lt; <i>x</i> &lt;') + ' ' + rt('50') + ' is:', o: [m('3'), m('4'), m('5'), m('6')], c: 1, h: '3.16 &lt; x &lt; 7.07, so integers are 4, 5, 6, and 7 (4 integers).' },
+  { q: 'If ' + cr('<i>x</i>') + ' ' + m('= &minus;2') + ', then ' + m('<i>x</i><sup>2</sup> =') + '?', o: [m('&minus;8'), m('16'), m('64'), m('4')], c: 2, h: 'x = (&minus;2)&sup3; = &minus;8, so x&sup2; = (&minus;8)&sup2; = 64.' },
+  { q: 'Simplify: ' + rt('50') + ' + ' + rt('18') + ' (Hint: ' + m('5') + rt('2') + ' + ' + m('3') + rt('2') + ')', o: [m('8') + rt('2'), m('2') + rt('2'), m('8') + rt('4'), m('4') + rt('5')], c: 0, h: 'Combine like radicals: 5&radic;2 + 3&radic;2 = 8&radic;2.' }
+];
 
-        function initQuizSession() {
-            document.getElementById('learning-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.remove('hidden');
-            
-            if (currentMode === 'elite') {
-                document.getElementById('attempts-badge').innerText = `🔥 Elite Challenge (Attempt ${eliteAttemptCount} of 2)`;
-            } else if (currentMode === 'remedial') {
-                document.getElementById('attempts-badge').innerText = "🔄 Remedial Training Test";
-            } else {
-                document.getElementById('attempts-badge').innerText = `Attempt ${currentAttempt} of${maxAttempts}`;
-            }
-            
-            prepareSessionQuestions();
-            score = 0;
-            currentQuestionCount = 0;
-            loadNextQuestion();
-        }
+// Remedial Training Bank (6 Questions)
+const remedialBank = [
+  { q: 'What is the principal (positive) square root of ' + m('49') + '?', o: [m('7'), m('&minus;7'), m('&plusmn;7'), m('14')], c: 0, h: '7 &times; 7 = 49, and the principal root is positive.' },
+  { q: 'The cube root of ' + m('27') + ' is:', o: [m('9'), m('3'), m('&minus;3'), m('6')], c: 1, h: '3&sup3; = 27.' },
+  { q: 'If ' + m('<i>x</i><sup>2</sup> = 25') + ', then ' + m('<i>x</i> =') + '?', o: [m('5'), m('&minus;5'), m('&plusmn;5'), m('10')], c: 2, h: 'Include both positive and negative roots: x = &plusmn;5.' },
+  { q: 'What is ' + rt('100') + '?', o: [m('10'), m('&minus;10'), m('&plusmn;10'), m('50')], c: 0, h: '10 &times; 10 = 100.' },
+  { q: 'The cube root of ' + m('&minus;8') + ' is:', o: [m('2'), m('&minus;2'), m('4'), m('&minus;4')], c: 1, h: '(&minus;2)&sup3; = &minus;8.' },
+  { q: 'If ' + rt('<i>x</i>') + ' ' + m('= 5') + ', then ' + m('<i>x</i> =') + '?', o: [m('5'), m('10'), m('25'), m('50')], c: 2, h: 'Square both sides: x = 5&sup2; = 25.' }
+];
 
-        function loadNextQuestion() {
-            if (currentQuestionCount >= sessionSelectedQuestions.length) {
-                showResults();
-                return;
-            }
+const $ = id => document.getElementById(id);
+let activeBank = [], sessionQs = [];
+let stdUsed = [], eliteUsed = [];
+let score = 0, qCount = 0, totalQs = 6;
+let currentAttempt = 1, maxAttempts = 3, eliteAttempts = 0;
+let mode = 'standard', currentQ = null, isPlaying = false;
 
-            currentQuestion = sessionSelectedQuestions[currentQuestionCount];
-            currentQuestionCount++;
+function stopAudio() {
+  if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+  }
+  isPlaying = false;
+  $('audio-text').innerText = 'Listen to Audio Guide';
+  $('audio-icon').innerHTML = '&#128266;';
+  $('audio-btn').classList.remove('playing');
+}
 
-            document.getElementById('question-counter').innerText = `Question ${currentQuestionCount} of${totalQuestionsPerGame}`;
-            document.getElementById('score-tracker').innerText = `Score: ${score}`;
-            document.getElementById('feedback-container').classList.add('hidden');
-            document.getElementById('next-btn').classList.add('hidden');
+function toggleAudioGuide() {
+  if (!('speechSynthesis' in window)) {
+    $('audio-text').innerText = 'Audio not supported';
+    return;
+  }
+  if (!isPlaying) {
+    window.speechSynthesis.cancel();
+    const txt = 'Core Concepts and Rules. Square roots and cube roots principles. Every positive real number has two square roots, while every real number has one real cube root that preserves its sign. Special tricks and traps. Trick 1: Equations trap. If x squared equals 16, always write x equals plus or minus 4. Trick 2: Distributivity trap. The square root of 9 plus 16 equals 5, not 3 plus 4. Trick 3: Negative under a square root has no meaning in real numbers and gives the empty set. Trick 4: The square root of x squared equals the absolute value of x; if it equals negative x, then x is less than or equal to zero.';
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    u.onend = stopAudio;
+    u.onerror = stopAudio;
+    window.speechSynthesis.speak(u);
+    isPlaying = true;
+    $('audio-text').innerText = 'Stop Audio';
+    $('audio-icon').innerHTML = '&#9209;';
+    $('audio-btn').classList.add('playing');
+  } else {
+    stopAudio();
+  }
+}
 
-            document.getElementById('question-text').innerHTML = currentQuestion.q;
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
+function pickNonRepeating(bank, usedArr, count) {
+  let available = [];
+  for (let i = 0; i < bank.length; i++) {
+    if (!usedArr.includes(i)) available.push(i);
+  }
+  if (available.length < count) {
+    usedArr.length = 0;
+    available = bank.map((_, i) => i);
+  }
+  const chosen = shuffle(available).slice(0, count);
+  chosen.forEach(idx => usedArr.push(idx));
+  return chosen.map(idx => bank[idx]);
+}
 
-            let shuffledOptions = currentQuestion.options.map((opt, idx) => ({ opt, originalIndex: idx }));
-            shuffledOptions.sort(() => Math.random() - 0.5);
+function startStandardQuiz(isRetry) {
+  stopAudio();
+  mode = 'standard';
+  activeBank = standardBank;
+  totalQs = 6;
+  if (isRetry) {
+    currentAttempt++;
+    if (currentAttempt > maxAttempts) { currentAttempt = 1; stdUsed = []; }
+  } else {
+    currentAttempt = 1;
+    stdUsed = [];
+  }
+  sessionQs = pickNonRepeating(activeBank, stdUsed, totalQs);
+  beginSession();
+}
 
-            shuffledOptions.forEach((item) => {
-                const btn = document.createElement('button');
-                btn.className = "option-btn bg-white/5 hover:bg-white/20 border border-white/10 p-4 rounded-xl text-center font-medium transition text-lg flex items-center justify-center cursor-pointer";
-                btn.innerHTML = item.opt;
-                btn.onclick = () => selectAnswer(item.originalIndex, currentQuestion.correct, btn, shuffledOptions);
-                optionsContainer.appendChild(btn);
-            });
+function startEliteChallenge() {
+  stopAudio();
+  eliteAttempts++;
+  mode = 'elite';
+  activeBank = eliteBank;
+  totalQs = 6;
+  sessionQs = pickNonRepeating(activeBank, eliteUsed, totalQs);
+  beginSession();
+}
 
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                window.MathJax.typesetPromise().catch((err) => console.log(err));
-            }
-        }
+function startRemedialTest() {
+  stopAudio();
+  mode = 'remedial';
+  activeBank = remedialBank;
+  totalQs = 3;
+  sessionQs = shuffle(activeBank).slice(0, totalQs);
+  beginSession();
+}
 
-        function selectAnswer(selectedIndex, correctIndex, selectedBtn, shuffledOptions) {
-            const allButtons = document.querySelectorAll('.option-btn');
-            allButtons.forEach(b => b.disabled = true);
+function beginSession() {
+  $('learning-screen').classList.add('hidden');
+  $('result-screen').classList.add('hidden');
+  $('quiz-screen').classList.remove('hidden');
 
-            const feedback = document.getElementById('feedback-container');
-            feedback.classList.remove('hidden');
+  if (mode === 'elite') {
+    $('attempts-badge').innerText = 'Elite Challenge (Attempt ' + eliteAttempts + ' of 2)';
+  } else if (mode === 'remedial') {
+    $('attempts-badge').innerText = 'Remedial Training Test';
+  } else {
+    $('attempts-badge').innerText = 'Attempt ' + currentAttempt + ' of ' + maxAttempts;
+  }
 
-            if (selectedIndex === correctIndex) {
-                selectedBtn.classList.add('bg-emerald-600/80', 'border-emerald-400');
-                feedback.className = "mt-4 p-4 rounded-xl text-center font-medium mb-4 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-                feedback.innerText = "Correct Answer! Well done 🌟";
-                score++;
-            } else {
-                selectedBtn.classList.add('bg-rose-600/80', 'border-rose-400');
-                allButtons.forEach((b, idx) => {
-                    if (shuffledOptions[idx].originalIndex === correctIndex) {
-                        b.classList.add('bg-emerald-600/80', 'border-emerald-400');
-                    }
-                });
-                feedback.className = "mt-4 p-4 rounded-xl text-center font-medium mb-4 bg-rose-500/20 text-rose-300 border border-rose-500/30";
-                feedback.innerText = "Incorrect Answer. Let's keep going! 💪";
-            }
+  score = 0;
+  qCount = 0;
+  loadNextQuestion();
+}
 
-            document.getElementById('score-tracker').innerText = `Score: ${score}`;
+function loadNextQuestion() {
+  if (qCount >= sessionQs.length) {
+    showResults();
+    return;
+  }
+  currentQ = sessionQs[qCount];
+  qCount++;
 
-            const nextBtn = document.getElementById('next-btn');
-            if (currentQuestionCount >= totalQuestionsPerGame) {
-                nextBtn.innerText = "Show Results 📊";
-            } else {
-                nextBtn.innerText = "Next Question ➡️";
-            }
-            nextBtn.classList.remove('hidden');
-        }
+  $('question-counter').innerText = 'Question ' + qCount + ' of ' + totalQs;
+  $('score-tracker').innerText = 'Score: ' + score;
+  $('feedback-container').classList.add('hidden');
+  $('next-btn').classList.add('hidden');
+  $('question-text').innerHTML = currentQ.q;
 
-        function nextQuestion() {
-            if (currentQuestionCount >= totalQuestionsPerGame) {
-                showResults();
-            } else {
-                loadNextQuestion();
-            }
-        }
+  const box = $('options-container');
+  box.innerHTML = '';
+  const mixed = shuffle(currentQ.o.map((txt, idx) => ({ txt, idx })));
 
-        function showResults() {
-            document.getElementById('quiz-screen').classList.add('hidden');
-            const resultScreen = document.getElementById('result-screen');
-            resultScreen.classList.remove('hidden');
-            
-            document.getElementById('final-score').innerText = `Your Final Score: ${score} /${totalQuestionsPerGame}`;
+  mixed.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt-btn';
+    b.innerHTML = item.txt;
+    b.onclick = () => selectAnswer(item.idx, currentQ.c, b, mixed);
+    box.appendChild(b);
+  });
+}
 
-            const msgEl = document.getElementById('performance-msg');
-            const actionContainer = document.getElementById('action-buttons-container');
-            actionContainer.innerHTML = '';
+function selectAnswer(selIdx, corIdx, selBtn, mixed) {
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => { b.disabled = true; });
 
-            const isPerfect = (score === totalQuestionsPerGame);
+  const fb = $('feedback-container');
+  fb.classList.remove('hidden');
 
-            if (currentMode === 'elite') {
-                if (isPerfect) {
-                    document.getElementById('result-title').innerText = "👑 Math Elite Champion! 👑";
-                    msgEl.innerHTML = "Exceptional! You successfully passed the Elite Challenge with absolute mastery on attempt " + eliteAttemptCount + ". Excellent work!";
-                    actionContainer.innerHTML = `
-                        <button onclick="resetToHome()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition cursor-pointer">Back to Home 🏠</button>
-                    `;
-                } else {
-                    if (eliteAttemptCount < 2) {
-                        document.getElementById('result-title').innerText = `🔥 Elite Challenge Attempt ${eliteAttemptCount} Completed`;
-                        msgEl.innerHTML = "You didn't reach full marks in this elite attempt. Since you have 2 attempts for the Elite Challenge, you can try one more time!";
-                        actionContainer.innerHTML = `
-                            <button onclick="startEliteChallenge()" class="bg-yellow-400 hover:bg-yellow-500 text-indigo-950 font-bold px-8 py-3 rounded-xl shadow-lg transition transform hover:scale-105 cursor-pointer">Retry Elite Challenge (Attempt 2) 🔄</button>
-                            <button onclick="resetToHome()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition cursor-pointer">Back to Home 🏠</button>
-                        `;
-                    } else {
-                        document.getElementById('result-title').innerText = "🌟 Elite Challenge Finished";
-                        msgEl.innerHTML = "You have completed your 2 attempts in the Elite Challenge. Thank you for your great effort and wonderful performance!";
-                        actionContainer.innerHTML = `
-                            <button onclick="resetToHome()" class="bg-yellow-400 hover:bg-yellow-500 text-indigo-950 font-bold px-8 py-3 rounded-xl shadow-lg transition cursor-pointer">Back to Home 🏠</button>
-                        `;
-                    }
-                }
-                return;
-            }
+  if (selIdx === corIdx) {
+    selBtn.classList.add('correct');
+    fb.className = 'fb ok';
+    fb.innerHTML = 'Correct answer! Well done.<span class="why">' + currentQ.h + '</span>';
+    score++;
+  } else {
+    selBtn.classList.add('wrong');
+    btns.forEach((b, i) => {
+      if (mixed[i].idx === corIdx) b.classList.add('correct');
+    });
+    fb.className = 'fb no';
+    fb.innerHTML = 'Not quite right &mdash; review the highlighted answer.<span class="why">' + currentQ.h + '</span>';
+  }
 
-            if (currentMode === 'remedial') {
-                document.getElementById('result-title').innerText = "📘 Remedial Test Completed";
-                msgEl.innerHTML = "You have completed the remedial practice test. You can now review course rules or retry the standard challenge!";
-                actionContainer.innerHTML = `
-                    <button onclick="startStandardQuiz()" class="bg-yellow
+  $('score-tracker').innerText = 'Score: ' + score;
+  const nb = $('next-btn');
+  nb.innerText = qCount >= totalQs ? 'Show Results' : 'Next Question \u2192';
+  nb.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  if (qCount >= totalQs) showResults();
+  else loadNextQuestion();
+}
+
+function showResults() {
+  $('quiz-screen').classList.add('hidden');
+  $('result-screen').classList.remove('hidden');
+  $('final-score').innerText = 'Your Final Score: ' + score + ' / ' + totalQs;
+
+  const title = $('result-title');
+  const msg = $('performance-msg');
+  const acts = $('action-buttons-container');
+  acts.innerHTML = '';
+  const perfect = score === totalQs;
+
+  if (mode === 'elite') {
+    if (perfect) {
+      title.innerText = 'Math Elite Champion!';
+      msg.innerText = 'Exceptional work! You passed the Elite Challenge with full marks on attempt ' + eliteAttempts + ' of 2.';
+      acts.innerHTML = '<button type="button" onclick="resetToHome(true)" class="btn btn-indigo">Back to Home</button>';
+    } else if (eliteAttempts < 2) {
+      title.innerText = 'Elite Challenge Attempt ' + eliteAttempts + ' Completed';
+      msg.innerText = 'You did not reach full marks on this elite attempt. You have 1 attempt remaining with new questions.';
+      acts.innerHTML =
+        '<button type="button" onclick="startEliteChallenge()" class="btn btn-primary">Retry Elite Challenge (Attempt 2 of 2)</button>' +
+        '<button type="button" onclick="resetToHome()" class="btn btn-ghost">Back to Home</button>';
+    } else {
+      title.innerText = 'Elite Challenge Finished';
+      msg.innerText = 'You completed both attempts in the Elite Challenge. Great effort and persistence!';
+      acts.innerHTML = '<button type="button" onclick="resetToHome(true)" class="btn btn-primary">Back to Home</button>';
+    }
+    return;
+  }
+
+  if (mode === 'remedial') {
+    title.innerText = 'Remedial Test Completed';
+    msg.innerText = 'Great practice! You can now return to the rules or start the Standard Challenge again.';
+    acts.innerHTML =
+      '<button type="button" onclick="startStandardQuiz(false)" class="btn btn-primary">Start Standard Challenge</button>' +
+      '<button type="button" onclick="resetToHome()" class="btn btn-ghost">Back to Rules</button>';
+    return;
+  }
+
+  // Standard Mode
+  if (perfect) {
+    title.innerText = 'Mastery Achieved!';
+    msg.innerText = 'Perfect score on the Standard Challenge! You have unlocked the Elite Challenge.';
+    if (eliteAttempts < 2) {
+      acts.innerHTML =
+        '<button type="button" onclick="startEliteChallenge()" class="btn btn-primary">Start Elite Challenge</button>' +
+        '<button type="button" onclick="resetToHome()" class="btn btn-ghost">Back to Home</button>';
+    } else {
+      acts.innerHTML =
+        '<button type="button" onclick="resetToHome(true)" class="btn btn-indigo">Back to Home (Reset Session)</button>';
+    }
+  } else if (currentAttempt < maxAttempts) {
+    title.innerText = 'Good Effort — Keep Going!';
+    msg.innerText = 'You scored ' + score + ' out of ' + totalQs + '. Retry with fresh, non-repeating questions (Attempt ' + (currentAttempt + 1) + ' of ' + maxAttempts + '), or take the short Remedial Test first.';
+    acts.innerHTML =
+      '<button type="button" onclick="startStandardQuiz(true)" class="btn btn-primary">Retry Standard Challenge</button>' +
+      '<button type="button" onclick="startRemedialTest()" class="btn btn-emerald">Remedial Test (3 Qs)</button>' +
+      '<button type="button" onclick="resetToHome()" class="btn btn-ghost">Review Rules</button>';
+  } else {
+    title.innerText = 'All 3 Standard Attempts Completed';
+    msg.innerText = 'Take the Remedial Training Test to reinforce the core rules before restarting the challenge.';
+    acts.innerHTML =
+      '<button type="button" onclick="startRemedialTest()" class="btn btn-emerald">Start Remedial Test (3 Qs)</button>' +
+      '<button type="button" onclick="resetToHome(true)" class="btn btn-ghost">Back to Rules</button>';
+  }
+}
+
+function resetToHome(resetElite) {
+  stopAudio();
+  if (resetElite) {
+    eliteAttempts = 0;
+    eliteUsed = [];
+    stdUsed = [];
+    currentAttempt = 1;
+  }
+  $('quiz-screen').classList.add('hidden');
+  $('result-screen').classList.add('hidden');
+  $('learning-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
